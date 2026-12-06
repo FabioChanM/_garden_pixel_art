@@ -1,96 +1,75 @@
 <!DOCTYPE html>
 <html lang="es">
+
 <head>
-    <meta charset="UTF-8">
-    <meta http-equiv="X-UA-Compatible" content="IE=edge">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Te amo — Flora 3D</title>
-    <link rel="stylesheet" href="style.css">
-    <script type="importmap">
-      {
-        "imports": {
-          "three": "https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js",
-          "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.170.0/examples/jsm/"
-        }
-      }
-    </script>
-    <script type="module" src="main.js"></script>
+  <meta charset="UTF-8">
+  <meta http-equiv="X-UA-Compatible" content="IE=edge">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <meta name="theme-color" content="#090e16">
+  <title>Prado, Lago y Columpio — Pixel Art</title>
+  <link rel="stylesheet" href="prado.css">
+  <script src="prado.js" defer></script>
 </head>
 
-<body data-theme="crystal">
-    <div id="webgl-container" aria-label="Escena interactiva 3D de flores"></div>
+<body data-weather="sun">
+  <div class="app">
+    <header class="topbar">
+      <div class="topbar__brand">
+        <span class="brand-pixel" aria-hidden="true"></span>
+        <span class="brand-name">PRADO_PIXEL</span>
+      </div>
 
-    <div class="ambient-vignette" aria-hidden="true"></div>
-
-    <div class="loader" id="loader" role="status" aria-live="polite">
-      <div class="loader__ring"></div>
-      <span class="loader__text">Cargando jardín 3D…</span>
-    </div>
-
-    <header class="hero-caption">
-      <h1 class="hero-caption__title">Te amo</h1>
-      <span class="hero-caption__eyebrow" id="caption-eyebrow">Loto Cristal · 3D</span>
+      <button class="replay-btn" type="button" id="btn-replay" title="Volver a dibujar desde el código">
+        ↻ Repetir
+      </button>
     </header>
 
-    <a class="mode-switch" href="pixel.html" title="Abrir versión Pixel Art + Código en vivo">
-      <span class="mode-switch__dot" aria-hidden="true"></span>
-      <span>Pixel Art + Código ↗</span>
-    </a>
+    <main class="workspace">
+      <!-- Panel de código en vivo -->
+      <section class="code-panel" aria-label="Código en ejecución">
+        <div class="panel-header">
+          <div class="panel-header__left">
+            <span class="win-dots" aria-hidden="true">
+              <i></i><i></i><i></i>
+            </span>
+            <span class="file-tab">prado.js</span>
+          </div>
+          <span class="runtime-status" id="runtime-status">INIT</span>
+        </div>
 
-    <div class="hint-pill" id="hint-pill">
-      Arrastra para rotar 360° · Rueda para zoom · Clic en una flor para iluminarla
-    </div>
+        <div class="progress-track" aria-hidden="true">
+          <div class="progress-fill" id="progress-fill"></div>
+        </div>
 
-    <nav class="hud" aria-label="Controles de escena 3D">
-      <div class="hud__group hud__styles" role="group" aria-label="Estilo de flor">
-        <button class="style-pill is-active" type="button" data-style-btn="lotus">Loto</button>
-        <button class="style-pill" type="button" data-style-btn="lily">Lirio</button>
-        <button class="style-pill" type="button" data-style-btn="rose">Rosa</button>
-      </div>
+        <div class="code-scroll" id="code-scroll">
+          <ol class="code-lines" id="code-lines"></ol>
+        </div>
 
-      <span class="hud__divider" aria-hidden="true"></span>
+        <div class="console-bar" aria-live="polite">
+          <span class="console-prompt">&gt;</span>
+          <span class="console-line" id="console-line">iniciando lienzo 192×128...</span>
+        </div>
+      </section>
 
-      <div class="hud__group hud__themes" role="group" aria-label="Paleta de color">
-        <button class="theme-dot is-active" type="button" data-theme-btn="crystal" title="Cristal Iridiscente" aria-label="Tema Cristal"></button>
-        <button class="theme-dot" type="button" data-theme-btn="sakura" title="Sakura Vidrio" aria-label="Tema Sakura"></button>
-        <button class="theme-dot" type="button" data-theme-btn="amethyst" title="Orquídea Amatista" aria-label="Tema Amatista"></button>
-        <button class="theme-dot" type="button" data-theme-btn="gold" title="Loto Dorado" aria-label="Tema Dorado"></button>
-      </div>
+      <!-- Lienzo Pixel Art -->
+      <section class="stage-panel" aria-label="Escena pixel art de prado, lago y columpio">
+        <div class="panel-header">
+          <div class="panel-header__left">
+            <span class="status-led" aria-hidden="true"></span>
+            <span class="stage-label">CANVAS · 192×128 px</span>
+          </div>
+          <span class="stage-tag" id="weather-badge">☀ Soleado</span>
+        </div>
 
-      <span class="hud__divider" aria-hidden="true"></span>
-
-      <div class="hud__group">
-        <button class="hud__btn" type="button" id="btn-orbit" aria-pressed="true" title="Rotación automática 360°">
-          <svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-            <path d="M21 12a9 9 0 1 1-2.64-6.36"/>
-            <polyline points="21 3 21 9 15 9"/>
-          </svg>
-          <span>Rotar</span>
-        </button>
-
-        <button class="hud__btn" type="button" id="btn-replay" title="Volver a florecer">
-          <svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-            <path d="M12 22c4-3 7-7 7-12a7 7 0 0 0-14 0c0 5 3 9 7 12z"/>
-            <circle cx="12" cy="10" r="2.2"/>
-          </svg>
-          <span>Florecer</span>
-        </button>
-
-        <button class="hud__btn hud__btn--icon" type="button" id="btn-zen" title="Modo Zen (Tecla H)" aria-label="Modo Zen">
-          <svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-            <path d="M1 12s4-7 11-7 11 7 11 7-4 7-11 7-11-7-11-7z"/>
-            <circle cx="12" cy="12" r="3"/>
-          </svg>
-        </button>
-      </div>
-    </nav>
-
-    <button class="zen-restore" type="button" id="btn-zen-restore" title="Mostrar controles (Tecla H)" aria-label="Mostrar controles">
-      <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-        <path d="M17.94 17.94A10.94 10.94 0 0 1 12 19c-7 0-11-7-11-7a21.77 21.77 0 0 1 5.06-5.94"/>
-        <path d="M9.9 4.24A10.94 10.94 0 0 1 12 5c7 0 11 7 11 7a21.8 21.8 0 0 1-3.17 4.35"/>
-        <line x1="1" y1="1" x2="23" y2="23"/>
-      </svg>
-    </button>
+        <div class="viewport">
+          <div class="canvas-frame">
+            <canvas id="pixel-canvas" width="192" height="128"></canvas>
+          </div>
+          <p class="stage-hint">Toca el columpio para mecerlo o el lago para crear ondas</p>
+        </div>
+      </section>
+    </main>
+  </div>
 </body>
+
 </html>

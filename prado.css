@@ -1,0 +1,565 @@
+*,
+*::before,
+*::after {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+:root {
+  /* Estética oscura estilizada: negros profundos, azules noche y acento verde salvia */
+  --bg-app: #070b12;
+  --bg-glow-a: rgba(59, 130, 206, 0.16);
+  --bg-glow-b: rgba(120, 194, 149, 0.1);
+  --bg-panel: #0c121c;
+  --bg-panel-alt: #090e17;
+  --bg-code: #0a1019;
+  --border: rgba(125, 168, 214, 0.16);
+  --border-strong: rgba(125, 184, 232, 0.34);
+
+  --text: #dce8f5;
+  --text-dim: #7992ad;
+  --accent: #7ec89b;
+  --accent-blue: #60a5fa;
+  --accent-soft: rgba(96, 165, 250, 0.14);
+
+  /* Resaltado de sintaxis (azules fríos + verde salvia) */
+  --tok-kw: #7cb7ff;
+  --tok-fn: #8bd4a6;
+  --tok-str: #b7e6b2;
+  --tok-num: #67d2e8;
+  --tok-prop: #9dc5f0;
+  --tok-cmt: #526882;
+}
+
+body[data-weather="rain"] {
+  --bg-glow-a: rgba(37, 99, 185, 0.22);
+  --bg-glow-b: rgba(56, 118, 152, 0.12);
+  --border-strong: rgba(96, 165, 250, 0.44);
+}
+
+html,
+body {
+  width: 100%;
+  height: 100%;
+  background: var(--bg-app);
+  color: var(--text);
+  font-family: "Cascadia Code", "Fira Code", Consolas, "SF Mono", "Courier New", monospace;
+  overflow: hidden;
+  -webkit-font-smoothing: antialiased;
+  -webkit-tap-highlight-color: transparent;
+}
+
+.app {
+  display: flex;
+  flex-direction: column;
+  width: 100%;
+  height: 100vh;
+  height: 100dvh;
+  padding-top: env(safe-area-inset-top, 0px);
+  padding-bottom: env(safe-area-inset-bottom, 0px);
+  background:
+    radial-gradient(ellipse 65% 48% at 74% 38%, var(--bg-glow-a), transparent 72%),
+    radial-gradient(ellipse 55% 42% at 24% 82%, var(--bg-glow-b), transparent 70%),
+    linear-gradient(180deg, #06090f 0%, #09101b 100%);
+  transition: background 1.2s ease;
+}
+
+/* =========================================================
+   Barra Superior Minimalista
+   ========================================================= */
+.topbar {
+  height: 48px;
+  flex-shrink: 0;
+  padding: 0 16px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  border-bottom: 1px solid var(--border);
+  background: rgba(8, 13, 21, 0.86);
+  backdrop-filter: blur(10px);
+}
+
+.topbar__brand {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.brand-pixel {
+  width: 11px;
+  height: 11px;
+  background: linear-gradient(135deg, var(--accent-blue), var(--accent));
+  box-shadow:
+    0 0 10px rgba(96, 165, 250, 0.45),
+    4px 4px 0 rgba(126, 200, 155, 0.3);
+}
+
+.brand-name {
+  font-size: 13px;
+  font-weight: 700;
+  letter-spacing: 0.16em;
+  color: #edf5ff;
+}
+
+.replay-btn {
+  height: 32px;
+  padding: 0 13px;
+  border-radius: 7px;
+  border: 1px solid var(--border-strong);
+  background: rgba(18, 29, 44, 0.9);
+  color: #cfe6ff;
+  font-family: inherit;
+  font-size: 12px;
+  font-weight: 600;
+  letter-spacing: 0.04em;
+  cursor: pointer;
+  touch-action: manipulation;
+  transition: background-color 0.18s ease, transform 0.12s ease, border-color 0.18s ease, color 0.18s ease;
+}
+
+.replay-btn:hover {
+  background: rgba(96, 165, 250, 0.18);
+  border-color: var(--accent-blue);
+  color: #ffffff;
+}
+
+.replay-btn:active {
+  transform: scale(0.97);
+}
+
+/* =========================================================
+   Espacio de Trabajo: Código a un lado + Pixel Art al otro
+   ========================================================= */
+.workspace {
+  flex: 1;
+  min-height: 0;
+  display: grid;
+  grid-template-columns: minmax(320px, 41%) 1fr;
+  gap: 14px;
+  padding: 14px;
+}
+
+.code-panel,
+.stage-panel {
+  display: flex;
+  flex-direction: column;
+  min-height: 0;
+  border-radius: 12px;
+  border: 1px solid var(--border);
+  background: var(--bg-panel);
+  overflow: hidden;
+  box-shadow:
+    0 18px 42px rgba(0, 0, 0, 0.55),
+    inset 0 1px 0 rgba(180, 215, 255, 0.05);
+}
+
+.panel-header {
+  height: 38px;
+  flex-shrink: 0;
+  padding: 0 12px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  border-bottom: 1px solid var(--border);
+  background: var(--bg-panel-alt);
+}
+
+.panel-header__left {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.win-dots {
+  display: inline-flex;
+  gap: 5px;
+}
+
+.win-dots i {
+  width: 8px;
+  height: 8px;
+  border-radius: 2px;
+  display: block;
+}
+
+.win-dots i:nth-child(1) { background: #3b597d; }
+.win-dots i:nth-child(2) { background: #5a94c9; }
+.win-dots i:nth-child(3) { background: #7ec89b; }
+
+.file-tab {
+  font-size: 11.5px;
+  font-weight: 600;
+  color: #e2effd;
+  background: rgba(96, 165, 250, 0.12);
+  border: 1px solid rgba(96, 165, 250, 0.28);
+  padding: 2px 8px;
+  border-radius: 4px;
+}
+
+.runtime-status {
+  font-size: 10.5px;
+  font-weight: 600;
+  letter-spacing: 0.09em;
+  color: var(--text-dim);
+  text-transform: uppercase;
+}
+
+.stage-tag {
+  font-size: 10.5px;
+  font-weight: 600;
+  letter-spacing: 0.06em;
+  color: #cfe8ff;
+  background: rgba(96, 165, 250, 0.12);
+  border: 1px solid rgba(96, 165, 250, 0.28);
+  padding: 2px 8px;
+  border-radius: 999px;
+  transition: background-color 0.4s ease, border-color 0.4s ease, color 0.4s ease;
+}
+
+body[data-weather="rain"] .stage-tag {
+  background: rgba(56, 130, 214, 0.22);
+  border-color: rgba(125, 195, 255, 0.45);
+  color: #bae0ff;
+}
+
+.progress-track {
+  height: 2px;
+  width: 100%;
+  background: rgba(255, 255, 255, 0.04);
+  flex-shrink: 0;
+}
+
+.progress-fill {
+  height: 100%;
+  width: 0%;
+  background: linear-gradient(90deg, var(--accent-blue), var(--accent));
+  box-shadow: 0 0 10px rgba(96, 165, 250, 0.55);
+  transition: width 0.25s ease;
+}
+
+/* =========================================================
+   Listado de Código en Vivo
+   ========================================================= */
+.code-scroll {
+  flex: 1;
+  min-height: 0;
+  overflow-y: auto;
+  overflow-x: auto;
+  padding: 10px 0;
+  background: var(--bg-code);
+  scrollbar-width: thin;
+  scrollbar-color: rgba(96, 165, 250, 0.3) transparent;
+}
+
+.code-lines {
+  list-style: none;
+  font-size: 12.5px;
+  line-height: 1.72;
+}
+
+.code-line {
+  display: grid;
+  grid-template-columns: 16px 28px 1fr;
+  align-items: baseline;
+  padding: 1px 12px 1px 6px;
+  border-left: 3px solid transparent;
+  color: rgba(210, 228, 246, 0.38);
+  transition: background-color 0.18s ease, color 0.18s ease, border-color 0.18s ease;
+}
+
+.code-line.is-done {
+  color: rgba(220, 234, 248, 0.88);
+}
+
+.code-line.is-active {
+  background: rgba(96, 165, 250, 0.16);
+  border-left-color: var(--accent-blue);
+  color: #ffffff;
+}
+
+.code-line.is-loop-tick {
+  background: rgba(126, 200, 155, 0.11);
+  border-left-color: var(--accent);
+  color: #f3f9ff;
+}
+
+.line-ptr {
+  font-size: 9px;
+  color: var(--accent-blue);
+  text-align: center;
+  opacity: 0;
+  transform: translateX(-2px);
+  transition: opacity 0.15s ease, transform 0.15s ease;
+}
+
+.code-line.is-loop-tick .line-ptr {
+  color: var(--accent);
+}
+
+.code-line.is-active .line-ptr,
+.code-line.is-loop-tick .line-ptr {
+  opacity: 1;
+  transform: translateX(0);
+}
+
+.line-num {
+  font-size: 10.5px;
+  color: #465c76;
+  text-align: right;
+  padding-right: 10px;
+  user-select: none;
+}
+
+.code-line.is-active .line-num {
+  color: var(--accent-blue);
+  font-weight: 700;
+}
+
+.line-code {
+  white-space: pre;
+}
+
+.tok-kw { color: var(--tok-kw); font-weight: 600; }
+.tok-fn { color: var(--tok-fn); font-weight: 600; }
+.tok-str { color: var(--tok-str); }
+.tok-num { color: var(--tok-num); }
+.tok-prop { color: var(--tok-prop); }
+.tok-cmt { color: var(--tok-cmt); font-style: italic; }
+
+.console-bar {
+  height: 32px;
+  flex-shrink: 0;
+  padding: 0 12px;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  border-top: 1px solid var(--border);
+  background: #070b12;
+  font-size: 11px;
+  color: #93afc9;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.console-prompt {
+  color: var(--accent);
+  font-weight: 700;
+  flex-shrink: 0;
+}
+
+.console-line {
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+/* =========================================================
+   Lienzo Pixel Art
+   ========================================================= */
+.status-led {
+  width: 8px;
+  height: 8px;
+  border-radius: 2px;
+  background: var(--accent);
+  box-shadow: 0 0 8px rgba(126, 200, 155, 0.75);
+  transition: background-color 0.5s ease, box-shadow 0.5s ease;
+}
+
+body[data-weather="rain"] .status-led {
+  background: var(--accent-blue);
+  box-shadow: 0 0 8px rgba(96, 165, 250, 0.85);
+}
+
+.stage-label {
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  color: #c7dcf2;
+}
+
+.viewport {
+  flex: 1;
+  min-height: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+  padding: 16px;
+  background:
+    radial-gradient(circle at 50% 45%, rgba(76, 148, 224, 0.12), transparent 68%),
+    #080d15;
+}
+
+.canvas-frame {
+  position: relative;
+  width: min(100%, 760px, calc((100dvh - 174px) * 1.5));
+  aspect-ratio: 192 / 128;
+  border-radius: 10px;
+  overflow: hidden;
+  border: 2px solid var(--border-strong);
+  box-shadow:
+    0 0 0 4px rgba(7, 11, 18, 0.95),
+    0 22px 52px rgba(0, 0, 0, 0.72),
+    0 0 36px rgba(84, 154, 228, 0.16);
+  background: #09111c;
+  cursor: pointer;
+  touch-action: manipulation;
+  transition: border-color 0.8s ease, box-shadow 0.8s ease;
+}
+
+body[data-weather="rain"] .canvas-frame {
+  box-shadow:
+    0 0 0 4px rgba(7, 11, 18, 0.95),
+    0 22px 52px rgba(0, 0, 0, 0.78),
+    0 0 42px rgba(56, 130, 214, 0.24);
+}
+
+#pixel-canvas {
+  display: block;
+  width: 100%;
+  height: 100%;
+  image-rendering: -moz-crisp-edges;
+  image-rendering: -webkit-crisp-edges;
+  image-rendering: pixelated;
+  image-rendering: crisp-edges;
+}
+
+.stage-hint {
+  font-size: 11.5px;
+  color: var(--text-dim);
+  text-align: center;
+  line-height: 1.35;
+}
+
+/* =========================================================
+   Responsive optimizado para celulares
+   ========================================================= */
+@media (max-width: 820px) {
+  .topbar {
+    height: 44px;
+    padding: 0 12px;
+  }
+
+  .brand-name {
+    font-size: 12px;
+  }
+
+  .replay-btn {
+    height: 30px;
+    padding: 0 11px;
+    font-size: 11.5px;
+  }
+
+  .workspace {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    padding: 10px;
+  }
+
+  .stage-panel {
+    order: -1;
+    flex: 0 0 auto;
+  }
+
+  .panel-header {
+    height: 32px;
+    padding: 0 10px;
+  }
+
+  .viewport {
+    padding: 10px;
+    gap: 6px;
+  }
+
+  .canvas-frame {
+    width: min(100%, 460px, calc(38dvh * 1.5));
+    border-radius: 8px;
+    box-shadow:
+      0 0 0 2px rgba(7, 11, 18, 0.95),
+      0 12px 26px rgba(0, 0, 0, 0.6);
+  }
+
+  .stage-hint {
+    font-size: 10.5px;
+  }
+
+  .code-panel {
+    flex: 1 1 0;
+    min-height: 170px;
+  }
+
+  .code-scroll {
+    padding: 6px 0;
+  }
+
+  .code-lines {
+    font-size: 11.5px;
+    line-height: 1.62;
+  }
+
+  .code-line {
+    grid-template-columns: 14px 24px 1fr;
+    padding: 1px 8px 1px 4px;
+  }
+
+  .console-bar {
+    height: 28px;
+    font-size: 10.5px;
+    padding: 0 10px;
+  }
+}
+
+/* Celulares muy pequeños (≤ 380px) */
+@media (max-width: 380px) {
+  .workspace {
+    padding: 8px;
+    gap: 8px;
+  }
+
+  .code-lines {
+    font-size: 10.5px;
+  }
+
+  .stage-label {
+    font-size: 10px;
+  }
+}
+
+/* Celulares en horizontal (landscape): código a un lado y lienzo al otro */
+@media (max-height: 520px) and (min-width: 560px) {
+  .workspace {
+    display: grid;
+    grid-template-columns: minmax(230px, 44%) 1fr;
+    gap: 10px;
+    padding: 8px 10px;
+  }
+
+  .stage-panel {
+    order: 0;
+  }
+
+  .viewport {
+    padding: 8px;
+    gap: 4px;
+  }
+
+  .canvas-frame {
+    width: min(100%, calc((100dvh - 128px) * 1.5));
+  }
+
+  .stage-hint {
+    font-size: 10px;
+  }
+
+  .code-panel {
+    min-height: 0;
+  }
+
+  .code-lines {
+    font-size: 10.5px;
+    line-height: 1.5;
+  }
+}
