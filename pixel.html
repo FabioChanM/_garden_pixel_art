@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta http-equiv="X-UA-Compatible" content="IE=edge">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Pixel Garden // Live Code Runner</title>
+  <link rel="stylesheet" href="pixel.css">
+  <script src="pixel.js" defer></script>
+</head>
+
+<body data-palette="cyan">
+  <div class="app">
+    <!-- Top Studio Header -->
+    <header class="topbar">
+      <div class="topbar__brand">
+        <span class="brand-pixel" aria-hidden="true"></span>
+        <span class="brand-name">PIXEL_GARDEN</span>
+        <span class="brand-badge">v2.0 · LIVE</span>
+      </div>
+
+      <div class="topbar__actions">
+        <div class="palette-picker" role="group" aria-label="Paleta Pixel Art">
+          <button class="pal-dot is-active" type="button" data-palette-btn="cyan" title="Cyber Cian" aria-label="Paleta Cian"></button>
+          <button class="pal-dot" type="button" data-palette-btn="sakura" title="Sakura 16-bit" aria-label="Paleta Sakura"></button>
+          <button class="pal-dot" type="button" data-palette-btn="amethyst" title="Amatista Retro" aria-label="Paleta Amatista"></button>
+          <button class="pal-dot" type="button" data-palette-btn="gold" title="Atardecer Dorado" aria-label="Paleta Dorada"></button>
+        </div>
+
+        <button class="top-btn is-active" type="button" id="btn-crt" aria-pressed="true" title="Efecto monitor CRT">
+          CRT
+        </button>
+
+        <a class="top-btn top-btn--link" href="index.html" title="Ir a la versión 3D WebGL">
+          Vista 3D ↗
+        </a>
+      </div>
+    </header>
+
+    <!-- Main Split Workspace -->
+    <main class="workspace">
+      <!-- LEFT: Live Code Execution Panel -->
+      <section class="code-panel" aria-label="Ejecución de código en vivo">
+        <div class="panel-header">
+          <div class="panel-header__left">
+            <span class="win-dots" aria-hidden="true">
+              <i></i><i></i><i></i>
+            </span>
+            <span class="file-tab">garden.js</span>
+          </div>
+
+          <div class="runner-controls">
+            <button class="ctrl-btn ctrl-btn--primary" type="button" id="btn-run" title="Reiniciar y ejecutar código">
+              ▶ Run
+            </button>
+            <button class="ctrl-btn" type="button" id="btn-pause" title="Pausar / Reanudar ejecución">
+              ⏸ Pausa
+            </button>
+            <button class="ctrl-btn" type="button" id="btn-step" title="Ejecutar una sola línea">
+              ⏭ Step
+            </button>
+            <button class="ctrl-btn" type="button" id="btn-speed" title="Cambiar velocidad de ejecución">
+              1x
+            </button>
+          </div>
+        </div>
+
+        <div class="progress-track" aria-hidden="true">
+          <div class="progress-fill" id="progress-fill"></div>
+        </div>
+
+        <div class="code-scroll" id="code-scroll">
+          <ol class="code-lines" id="code-lines"></ol>
+        </div>
+
+        <!-- Live Execution State & Console -->
+        <div class="console-panel">
+          <div class="console-header">
+            <span class="console-title">CONSOLA // RUNTIME</span>
+            <span class="runtime-stats" id="runtime-stats">STATE: INIT · LINE 0/0</span>
+          </div>
+          <div class="console-log" id="console-log" role="log" aria-live="polite"></div>
+        </div>
+      </section>
+
+      <!-- RIGHT: Pixel Art Canvas Viewport -->
+      <section class="stage-panel" aria-label="Lienzo Pixel Art">
+        <div class="panel-header">
+          <div class="panel-header__left">
+            <span class="status-led" id="status-led"></span>
+            <span class="stage-label">CANVAS_OUTPUT · 180×144 px</span>
+          </div>
+          <div class="stage-meta">
+            <span id="meta-coords">px(--, --)</span>
+            <span class="meta-sep">·</span>
+            <span id="meta-fps">60 FPS</span>
+          </div>
+        </div>
+
+        <div class="viewport" id="viewport">
+          <div class="canvas-frame crt-on" id="canvas-frame">
+            <canvas id="pixel-canvas" width="180" height="144"></canvas>
+            <div class="crt-overlay" aria-hidden="true"></div>
+          </div>
+          <p class="stage-hint">Haz clic en el lienzo para lanzar chispas pixeladas · Usa <strong>Step</strong> para ver cada línea dibujarse</p>
+        </div>
+      </section>
+    </main>
+  </div>
+</body>
+</html>
+
