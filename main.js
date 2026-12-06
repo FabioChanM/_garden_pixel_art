@@ -1244,8 +1244,7 @@ function applyStyle(styleName) {
     btn.classList.toggle("is-active", btn.dataset.styleBtn === styleName);
   });
 
-  if (captionTitle) captionTitle.textContent = FLOWER_STYLES[styleName].title;
-  if (captionEyebrow) captionEyebrow.textContent = FLOWER_STYLES[styleName].eyebrow;
+  if (captionEyebrow) captionEyebrow.textContent = `${FLOWER_STYLES[styleName].title} · 3D`;
 
   buildBouquet(currentStyle, currentThemeKey);
 }

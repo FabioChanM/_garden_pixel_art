@@ -226,6 +226,8 @@
         },
       ],
       fireflies: false,
+      titleActive: false,
+      titleProgress: 0,
       loopActive: false,
     };
 
@@ -423,6 +425,15 @@
       action: () => {
         sceneState.fireflies = true;
         log("fireflies.spawn(20) -> bioluminiscencia ON", "accent");
+      },
+    },
+    {
+      html: `${fn("drawTitle")}(${str('"Te amo"')}, { ${pr("color")}: ${str('"#ff77c8"')}, ${pr("glow")}: ${kw("true")} });`,
+      delay: 560,
+      action: () => {
+        sceneState.titleActive = true;
+        spawnPixelSpark(62, 19, 14);
+        log('title.render("Te amo", "#ff77c8") -> OK', "ok");
       },
     },
     {
@@ -945,6 +956,51 @@
     }
   }
 
+  // Crisp 5x7 Pixel Bitmap Font for "TE AMO" + tiny pixel heart
+  const PIXEL_FONT = {
+    T: ["11111", "00100", "00100", "00100", "00100", "00100", "00100"],
+    E: ["11111", "10000", "10000", "11110", "10000", "10000", "11111"],
+    A: ["01110", "10001", "10001", "11111", "10001", "10001", "10001"],
+    M: ["10001", "11011", "10101", "10101", "10001", "10001", "10001"],
+    O: ["01110", "10001", "10001", "10001", "10001", "10001", "01110"],
+    " ": ["000", "000", "000", "000", "000", "000", "000"],
+    "♥": ["01010", "11111", "11111", "11111", "01110", "00100", "00000"],
+  };
+
+  function drawPixelTitle(now) {
+    if (!sceneState.titleActive) return;
+    const text = "TE AMO ♥";
+    const visibleChars = Math.max(1, Math.ceil(sceneState.titleProgress * text.length));
+    const bob = Math.round(Math.sin(now * 2.4) * 0.6);
+    let cursorX = 16;
+    const baseY = 14 + bob;
+
+    for (let i = 0; i < visibleChars; i++) {
+      const ch = text[i];
+      const glyph = PIXEL_FONT[ch];
+      if (!glyph) continue;
+      const isHeart = ch === "♥";
+
+      for (let gy = 0; gy < glyph.length; gy++) {
+        for (let gx = 0; gx < glyph[gy].length; gx++) {
+          if (glyph[gy][gx] === "1") {
+            const x = cursorX + gx;
+            const y = baseY + gy;
+            // Crisp dark-rose pixel drop shadow
+            px(x + 1, y + 1, "#590d38");
+            // Main glowing pink pixel with soft light top edge
+            if (isHeart) {
+              px(x, y, gy <= 1 ? "#ffd6ec" : "#ff4d9e");
+            } else {
+              px(x, y, gy === 0 ? "#fff0f7" : gy <= 2 ? "#ff9ad5" : "#ff66b8");
+            }
+          }
+        }
+      }
+      cursorX += glyph[0].length + 2;
+    }
+  }
+
   function drawSparks() {
     for (let i = 0; i < sparks.length; i++) {
       const s = sparks[i];
@@ -987,6 +1043,9 @@
     const spd = SPEEDS[speedIdx];
     if (sceneState.moon && sceneState.moonProgress < 1) {
       sceneState.moonProgress = Math.min(1, sceneState.moonProgress + dt * 2.4 * spd);
+    }
+    if (sceneState.titleActive && sceneState.titleProgress < 1) {
+      sceneState.titleProgress = Math.min(1, sceneState.titleProgress + dt * 2.2 * spd);
     }
 
     for (let i = 0; i < sceneState.flowers.length; i++) {
@@ -1070,6 +1129,7 @@
     if (sceneState.hills) drawHillsAndGrass(now);
     drawFlowers(now);
     drawFireflies(now);
+    drawPixelTitle(now);
     drawSparks();
   }
 

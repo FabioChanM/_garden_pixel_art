@@ -144,35 +144,37 @@ body {
    ========================================================= */
 .hero-caption {
   position: fixed;
-  top: 28px;
-  left: 32px;
+  top: 26px;
+  left: 50%;
+  transform: translateX(-50%);
+  text-align: center;
   z-index: 150;
   pointer-events: none;
   transition: opacity 0.5s ease, transform 0.5s cubic-bezier(0.22, 1, 0.36, 1);
 }
 
+.hero-caption__title {
+  font-size: clamp(2rem, 4.4vw, 3.25rem);
+  font-weight: 600;
+  letter-spacing: 0.04em;
+  line-height: 1.05;
+  background: linear-gradient(125deg, #fff0f7 0%, #ff85c8 50%, #f43f8e 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  filter: drop-shadow(0 0 22px rgba(255, 105, 180, 0.55));
+}
+
 .hero-caption__eyebrow {
   display: inline-block;
+  margin-top: 6px;
   font-size: 10.5px;
   font-weight: 600;
   letter-spacing: 0.26em;
   text-transform: uppercase;
-  color: var(--accent);
-  opacity: 0.88;
-  margin-bottom: 6px;
+  color: #f9a8d4;
+  opacity: 0.85;
   transition: color 0.6s ease;
-}
-
-.hero-caption__title {
-  font-size: clamp(1.35rem, 2.5vw, 2rem);
-  font-weight: 300;
-  letter-spacing: -0.025em;
-  line-height: 1.08;
-  background: linear-gradient(125deg, #ffffff 15%, var(--title-tint) 95%);
-  -webkit-background-clip: text;
-  background-clip: text;
-  color: transparent;
-  filter: drop-shadow(0 0 24px rgba(var(--accent-rgb), 0.25));
 }
 
 /* =========================================================
@@ -406,7 +408,6 @@ body.is-zen .mode-switch {
    Zen Mode
    ========================================================= */
 body.is-zen .hud,
-body.is-zen .hero-caption,
 body.is-zen .hint-pill {
   opacity: 0 !important;
   pointer-events: none !important;
@@ -457,8 +458,12 @@ body.is-zen .zen-restore:hover {
    ========================================================= */
 @media (max-width: 680px) {
   .hero-caption {
-    top: 18px;
-    left: 20px;
+    top: 64px;
+  }
+
+  .mode-switch {
+    top: 16px;
+    right: 16px;
   }
 
   .hud {
